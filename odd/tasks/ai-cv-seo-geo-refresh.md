@@ -90,7 +90,7 @@ S12. Off-site (user actions, listed in the final report, not code): verify the d
 | ID | Specs | Route | Status | Commit |
 |----|-------|-------|--------|--------|
 | T1 | S1, S4, S5, S6 | delegated (Sonnet, user request) | done | 8258b65 |
-| T2 | S2, S3, S6, S8 (visible blocks), S9 (mobile nav, hero LCP) | delegated (Sonnet) | pending | |
+| T2 | S2, S3, S6, S8 (visible blocks), S9 (mobile nav, hero LCP) | delegated (Sonnet) | done | ae96689 |
 | T3 | S9 (server components), S10 | delegated (Sonnet) | pending | |
 | T4 | S7, S8 (JSON-LD, robots) | delegated (Sonnet) | pending | |
 | T5 | S8 (llms.txt) | delegated (Sonnet) | pending | |
@@ -116,3 +116,5 @@ L2 (2026-12-02, Opus): audit done, plan written. Waiting for user approval befor
 L3 (2026-12-02, user, verbatim): "si implemente al final movemos el pdf del CV en espanol e ingles". Plan approved. S11 rewritten for EN + ES resume files added at the end. Engram mirror pending (session cwd is the RodasRidar repo).
 
 L4 (Sonnet): T1 done in 8258b65. Observed: pnpm lint and pnpm build pass. CV month-level dates are not in this document, so periods keep year precision (open item).
+
+L5 (Sonnet): T2 done in ae96689. Observed: pnpm lint and pnpm build pass. Hero h1/summary/CTA no longer animate from opacity 0; mobile menu below lg.

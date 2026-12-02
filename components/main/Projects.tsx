@@ -1,11 +1,8 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
 import SectionHeading from "@/components/sub/SectionHeading";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Projects() {
-  const { t } = useLanguage();
+export default function Projects({ t }: { t: Content }) {
   const { projects } = t;
 
   return (

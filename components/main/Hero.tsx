@@ -1,10 +1,7 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Hero() {
-  const { t } = useLanguage();
+export default function Hero({ t }: { t: Content }) {
   const { profile, metrics } = t;
 
   // The h1, summary and primary CTA are plain elements (no entrance

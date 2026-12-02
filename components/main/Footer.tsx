@@ -1,10 +1,7 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Footer() {
-  const { t } = useLanguage();
+export default function Footer({ t }: { t: Content }) {
   const { profile, languages, education, certifications, ui } = t;
 
   return (
@@ -47,7 +44,7 @@ export default function Footer() {
               {ui.footer.certificationsLabel} · {certifications}
             </p>
           </div>
-          <p className="mt-10 text-xs text-muted">© 2026 {profile.name}</p>
+          <p className="mt-10 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
         </Reveal>
       </div>
     </footer>

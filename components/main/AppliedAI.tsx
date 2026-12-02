@@ -1,11 +1,8 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
 import SectionHeading from "@/components/sub/SectionHeading";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function AppliedAI() {
-  const { t } = useLanguage();
+export default function AppliedAI({ t }: { t: Content }) {
 
   return (
     <section id="applied-ai" className="scroll-mt-20 pb-28">

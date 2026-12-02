@@ -1,9 +1,6 @@
-"use client";
+import type { Content } from "@/constants";
 
-import { useLanguage } from "@/components/i18n/LanguageProvider";
-
-export default function AtAGlance() {
-  const { t } = useLanguage();
+export default function AtAGlance({ t }: { t: Content }) {
 
   return (
     <section

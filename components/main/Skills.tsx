@@ -1,11 +1,8 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
 import SectionHeading from "@/components/sub/SectionHeading";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Skills() {
-  const { t } = useLanguage();
+export default function Skills({ t }: { t: Content }) {
   const { skillGroups } = t;
 
   return (

@@ -1,23 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { navHrefs, type Locale } from "@/constants";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { navHrefs, type Locale, type UIStrings } from "@/constants";
+import { localePaths } from "@/lib/locales";
 
-export default function Header() {
-  const { locale, setLocale, t } = useLanguage();
+const options: Locale[] = ["en", "es"];
+
+export default function Header({
+  locale,
+  name,
+  cvPath,
+  nav,
+}: {
+  locale: Locale;
+  name: string;
+  cvPath: string;
+  nav: UIStrings["nav"];
+}) {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: navHrefs.appliedAi, label: t.ui.nav.appliedAi },
-    { href: navHrefs.experience, label: t.ui.nav.experience },
-    { href: navHrefs.skills, label: t.ui.nav.skills },
-    { href: navHrefs.projects, label: t.ui.nav.projects },
-    { href: navHrefs.faq, label: t.ui.nav.faq },
-    { href: navHrefs.contact, label: t.ui.nav.contact },
+    { href: navHrefs.appliedAi, label: nav.appliedAi },
+    { href: navHrefs.experience, label: nav.experience },
+    { href: navHrefs.skills, label: nav.skills },
+    { href: navHrefs.projects, label: nav.projects },
+    { href: navHrefs.faq, label: nav.faq },
+    { href: navHrefs.contact, label: nav.contact },
   ];
-
-  const options: Locale[] = ["en", "es"];
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-canvas/90 backdrop-blur-sm">
@@ -26,10 +35,10 @@ export default function Header() {
           href="#top"
           className="font-display text-lg tracking-[-0.01em] text-ink"
         >
-          {t.profile.name}
+          {name}
         </a>
         <nav
-          aria-label={t.ui.nav.mainNav}
+          aria-label={nav.mainNav}
           className="flex items-center gap-4 text-sm lg:gap-6"
         >
           {links.map((link) => (
@@ -44,15 +53,16 @@ export default function Header() {
 
           <div
             role="group"
-            aria-label={t.ui.nav.languageSwitch}
+            aria-label={nav.languageSwitch}
             className="flex items-center rounded-full border border-hairline p-0.5 font-mono text-xs uppercase tracking-[0.02em]"
           >
             {options.map((option) => (
-              <button
+              <a
                 key={option}
-                type="button"
-                onClick={() => setLocale(option)}
-                aria-pressed={locale === option}
+                href={localePaths[option]}
+                hrefLang={option}
+                lang={option}
+                aria-current={locale === option ? "true" : undefined}
                 className={`rounded-full px-2.5 py-1 transition-colors ${
                   locale === option
                     ? "bg-primary text-on-dark"
@@ -60,15 +70,15 @@ export default function Header() {
                 }`}
               >
                 {option}
-              </button>
+              </a>
             ))}
           </div>
 
           <a
-            href={t.profile.cvPath}
+            href={cvPath}
             className="hidden rounded-full bg-primary px-5 py-2 text-sm font-medium text-on-dark transition-opacity hover:opacity-85 sm:inline"
           >
-            {t.ui.nav.downloadCv}
+            {nav.downloadCv}
           </a>
 
           <button
@@ -76,7 +86,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? t.ui.nav.closeMenu : t.ui.nav.openMenu}
+            aria-label={open ? nav.closeMenu : nav.openMenu}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ink lg:hidden"
           >
             <svg
@@ -118,10 +128,10 @@ export default function Header() {
             ))}
             <li className="sm:hidden">
               <a
-                href={t.profile.cvPath}
+                href={cvPath}
                 className="block py-3 text-base text-ink underline underline-offset-4"
               >
-                {t.ui.nav.downloadCv}
+                {nav.downloadCv}
               </a>
             </li>
           </ul>
