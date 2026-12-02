@@ -92,7 +92,7 @@ S12. Off-site (user actions, listed in the final report, not code): verify the d
 | T1 | S1, S4, S5, S6 | delegated (Sonnet, user request) | done | 8258b65 |
 | T2 | S2, S3, S6, S8 (visible blocks), S9 (mobile nav, hero LCP) | delegated (Sonnet) | done | ae96689 |
 | T3 | S9 (server components), S10 | delegated (Sonnet) | done | 3bd2612 |
-| T4 | S7, S8 (JSON-LD, robots) | delegated (Sonnet) | pending | |
+| T4 | S7, S8 (JSON-LD, robots) | delegated (Sonnet) | done | 763c818 |
 | T5 | S8 (llms.txt) | delegated (Sonnet) | pending | |
 | T6 | S9 (assets cleanup), S11 | delegated (Sonnet), S11 blocked on resume PDF | pending | |
 | T7 | S12 (GitHub profile README in RodasRidar repo) | delegated (Sonnet) | pending | |
@@ -120,3 +120,5 @@ L4 (Sonnet): T1 done in 8258b65. Observed: pnpm lint and pnpm build pass. CV mon
 L5 (Sonnet): T2 done in ae96689. Observed: pnpm lint and pnpm build pass. Hero h1/summary/CTA no longer animate from opacity 0; mobile menu below lg.
 
 L6 (Sonnet): T3 done in 3bd2612. Route groups (en) and (es)/es with separate root layouts. Observed: pnpm lint and build pass; served / has lang=en, /es lang=es, one h1 each, canonical and hreflang (en, es, x-default) present, /nope returns 404. Language switch is now links; LanguageProvider removed.
+
+L7 (Sonnet): T4 done in 763c818. Next 13.5 has no next/og, so ImageResponse comes from next/server. Observed: lint and build pass; en social card lives at app root so /opengraph-image returns 200 (es card is /es/opengraph-image-1nkm95, route-group routes get a hash suffix); /robots.txt, /sitemap.xml, /icon return 200. Person image omitted (no portrait asset); worksFor omitted (employment end date unknown). Build prints a metadataBase warning for the root-level images; the served pages are unaffected.
