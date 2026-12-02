@@ -1,3 +1,4 @@
+import JsonLd from "@/components/main/JsonLd";
 import Header from "@/components/main/Header";
 import { fontVariables } from "@/lib/fonts";
 import { content, type Locale } from "@/constants";
@@ -25,6 +26,7 @@ export default function RootShell({
           nav={t.ui.nav}
         />
         {children}
+        <JsonLd locale={locale} />
       </body>
     </html>
   );
