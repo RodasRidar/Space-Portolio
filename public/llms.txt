@@ -1,0 +1,45 @@
+# Richard Rodas
+
+> Senior Full-Stack Engineer, AI/LLM Applications, based in Lima, Peru (EST-aligned). I build LLM-powered products end to end: agents with tool calling, retrieval (RAG), MCP integrations and the production backend, frontend and observability around them. Open to AI Engineer, Applied AI / LLM Applications Engineer and Senior Full-Stack (AI) roles, remote with US companies or in Lima.
+
+This site is the canonical source about Richard Rodas. It is served in English at the root and in Spanish under /es.
+
+## Profile
+
+- [Portfolio (English)](https://rodasridar.dev/): role, summary, at-a-glance facts, experience, skills and FAQ.
+- [Portfolio (Spanish)](https://rodasridar.dev/es): the same content in Spanish.
+- [Resume (English, PDF)](https://rodasridar.dev/Richard-Rodas-Resume.pdf)
+- [Resume (Spanish, PDF)](https://rodasridar.dev/Richard-Rodas-CV-ES.pdf)
+- Languages: Spanish (native), English (C1), Portuguese (professional).
+- 5+ years shipping software for top-tier banks in Peru and Mexico and for ManpowerGroup's global AI talent platform (100K+ users).
+
+## Applied AI work
+
+- [Applied AI section](https://rodasridar.dev/#applied-ai)
+- AI agents in production on WhatsApp for real businesses: Node.js webhooks, Redis, PostgreSQL, tool/function calling, Google Calendar integrations and human handoff. They book appointments and handle payment follow-ups end to end.
+- RAG over PostgreSQL, with multiple LLM providers routed through OpenRouter.
+- Custom MCP servers that connect LLMs to internal tools and data.
+- Eval-driven iteration: evaluation sets to refine agents on quality, accuracy and safety.
+
+## Projects
+
+- [Things I've built](https://rodasridar.dev/#projects)
+- 4Castly (founder): a multi-tenant forecasting SaaS. React and FastAPI/Pydantic on PostgreSQL, TimesFM forecasts, an LLM that normalizes uploaded sales data, and a chat interface over the results.
+- Hermes: a voice-driven dev pipeline. A Telegram voice note is transcribed locally with whisper.cpp, run through headless Claude Code, and answered with a voice summary. It has a FIFO queue and a two-layer safety system.
+- Magrolabs: the full production stack, built solo (Node/Express/Prisma API, Next.js storefront, payment webhooks, Axiom observability). An AI-assisted security review with Claude Code found and fixed 9 vulnerabilities across 4 root causes.
+
+## Experience
+
+- [Experience section](https://rodasridar.dev/#experience)
+- ManpowerGroup, Senior Full Stack Developer (2026, remote, US company in Wisconsin): AI-powered talent acquisition suite used by 100K+ recruiters. Candidate Match module cut manual screening by about 90%. Worked in a distributed team of 10 across the US, India, Mexico, and Peru, with daily collaboration and standups in English.
+- Globant, Senior Full Stack Developer (2025-2026): high-security branch platform for a leading regional bank. Biometric digital-signature flow cut transaction processing time by about 60%.
+- Globant, Full Stack Developer (2024-2025): digital FX exchange product at a leading regional bank.
+- Social Capital Group (2023-2024), T-ID Solutions (2023), ADEX (2022-2023), Vida Software (2021-2022).
+- Stack: TypeScript, Node.js, Nest.js, Python, FastAPI, React, Next.js, Angular, PostgreSQL, Redis, AWS, Docker.
+
+## Contact
+
+- Email: richard@rodasridar.dev
+- [LinkedIn](https://linkedin.com/in/rodasridar)
+- [GitHub](https://github.com/rodasridar)
+- [X](https://x.com/rodasridar)

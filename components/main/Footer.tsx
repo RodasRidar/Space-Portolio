@@ -1,10 +1,8 @@
-"use client";
-
+import Logo from "@/components/brand/Logo";
 import Reveal from "@/components/sub/Reveal";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Footer() {
-  const { t } = useLanguage();
+export default function Footer({ t }: { t: Content }) {
   const { profile, languages, education, certifications, ui } = t;
 
   return (
@@ -12,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-5xl px-6 pb-12 pt-20 sm:pt-28">
         <Reveal>
           <p className="font-mono text-sm uppercase tracking-[0.02em] text-coral">
-            04 · {ui.sections.contact}
+            06 · {ui.sections.contact}
           </p>
           <h2 className="mt-6 max-w-3xl font-display text-4xl font-normal leading-[1.1] tracking-[-0.01em] text-on-dark sm:text-5xl">
             {ui.footer.heading}
@@ -47,7 +45,10 @@ export default function Footer() {
               {ui.footer.certificationsLabel} · {certifications}
             </p>
           </div>
-          <p className="mt-10 text-xs text-muted">© 2026 {profile.name}</p>
+          <div className="mt-10 flex items-center gap-3 text-xs text-muted">
+            <Logo className="h-5 w-auto text-on-dark" />
+            <p>© {new Date().getFullYear()} {profile.name}</p>
+          </div>
         </Reveal>
       </div>
     </footer>

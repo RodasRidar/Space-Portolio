@@ -1,16 +1,13 @@
-"use client";
-
 import Reveal from "@/components/sub/Reveal";
 import SectionHeading from "@/components/sub/SectionHeading";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Content } from "@/constants";
 
-export default function Experience() {
-  const { t } = useLanguage();
+export default function Experience({ t }: { t: Content }) {
   const { experience } = t;
 
   return (
     <section id="experience" className="scroll-mt-20 pb-28">
-      <SectionHeading index="01" title={t.ui.sections.experience} />
+      <SectionHeading index="02" title={t.ui.sections.experience} />
       <ol className="mt-14">
         {experience.map((job) => (
           <li
@@ -26,8 +23,10 @@ export default function Experience() {
                   {job.role}
                 </h3>
                 <p className="mt-1 text-base text-body-muted">
-                  {job.company} · {job.context}
+                  {job.company}
+                  {job.workMode ? `, ${job.workMode}` : ""}
                 </p>
+                <p className="mt-1 text-base text-body-muted">{job.context}</p>
                 <ul className="mt-5 max-w-[65ch] space-y-2.5">
                   {job.achievements.map((achievement) => (
                     <li

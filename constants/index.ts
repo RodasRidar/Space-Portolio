@@ -10,6 +10,8 @@ export type Job = {
   period: string;
   role: string;
   company: string;
+  /** Short work-mode note, for example "Remote, US company (Wisconsin)". */
+  workMode?: string;
   context: string;
   achievements: string[];
   tech: string[];
@@ -20,28 +22,64 @@ export type SkillGroup = {
   items: string[];
 };
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   name: string;
+  role?: string;
   description: string;
+  /** Ordered pipeline steps, rendered as a visual step list. */
+  steps?: string[];
   tech: string[];
+  /** Only filled in when the owner provides public URLs. */
+  links?: ProjectLink[];
+};
+
+export type AppliedAIItem = {
+  title: string;
+  description: string;
+  stack: string[];
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type GlanceItem = {
+  label: string;
+  value: string;
 };
 
 export type UIStrings = {
   nav: {
+    appliedAi: string;
     experience: string;
     skills: string;
     projects: string;
+    faq: string;
     contact: string;
     downloadCv: string;
+    openMenu: string;
+    closeMenu: string;
+    languageSwitch: string;
+    mainNav: string;
   };
   hero: {
     headline: string;
     getInTouch: string;
+    introLabel: string;
   };
   sections: {
+    glance: string;
+    appliedAi: string;
     experience: string;
     skills: string;
     projects: string;
+    faq: string;
     contact: string;
   };
   footer: {
@@ -50,6 +88,10 @@ export type UIStrings = {
     languagesLabel: string;
     educationLabel: string;
     certificationsLabel: string;
+  };
+  common: {
+    stackLabel: string;
+    pipelineLabel: string;
   };
 };
 
@@ -61,13 +103,20 @@ export type Content = {
     email: string;
     linkedin: string;
     github: string;
+    x: string;
     cvPath: string;
     summary: string;
+    availability: string;
+    /** Short, plain-text description reused by metadata and JSON-LD. */
+    description: string;
   };
   metrics: Metric[];
+  glance: GlanceItem[];
+  appliedAi: AppliedAIItem[];
   experience: Job[];
   skillGroups: SkillGroup[];
   projects: Project[];
+  faq: FaqItem[];
   languages: string;
   education: string;
   certifications: string;
@@ -77,37 +126,96 @@ export type Content = {
 const en: Content = {
   profile: {
     name: "Richard Rodas",
-    role: "Fullstack Engineer",
-    location: "Lima, Peru · Remote (US/Canada)",
+    role: "Senior Full-Stack Engineer · AI/LLM Applications",
+    location: "Lima, Peru · Remote for US teams (EST-aligned)",
     email: "richard@rodasridar.dev",
     linkedin: "https://linkedin.com/in/rodasridar",
     github: "https://github.com/rodasridar",
-    cvPath: "/Richard_Rodas_CV_FullStack_Developer.pdf",
+    x: "https://x.com/rodasridar",
+    cvPath: "/Richard-Rodas-Resume.pdf",
     summary:
-      "Fullstack Engineer with 5+ years shipping production web apps end to end, from Angular, React and Next.js micro-frontends to Node.js and Nest.js microservices, for top-tier banks, enterprise clients across Latin America, and US",
+      "Senior Full-Stack Engineer who builds LLM-powered products end to end: agents with tool calling, retrieval (RAG), MCP integrations and the production backend, frontend and observability around them. 5+ years shipping software for top-tier banks in Peru and Mexico and for ManpowerGroup's global AI talent platform (100K+ users).",
+    availability:
+      "Open to AI Engineer, Applied AI / LLM Applications Engineer and Senior Full-Stack (AI) roles, remote with US companies or in Lima. Based in Lima, Peru (EST-aligned).",
+    description:
+      "Senior Full-Stack Engineer in Lima, Peru, building LLM applications: agents with tool calling, RAG and MCP servers, plus the TypeScript and Python production stack around them. Remote for US teams.",
   },
   metrics: [
     {
       value: "~90%",
       label: "less manual screening",
-      context: "AI candidate matching · ManpowerGroup",
+      context: "AI candidate matching, ManpowerGroup",
     },
     {
       value: "~60%",
       label: "faster transaction processing",
-      context: "Biometric digital signature · Globant",
+      context: "Biometric digital signature, Globant",
     },
     {
       value: "~60%",
       label: "fewer security vulnerabilities",
-      context: "Enterprise SSO · ADEX",
+      context: "Enterprise SSO, ADEX",
+    },
+  ],
+  glance: [
+    { label: "Role", value: "Senior Full-Stack Engineer, AI/LLM Applications" },
+    {
+      label: "Focus",
+      value:
+        "LLM agents with tool calling, RAG, MCP servers, evals, and the production stack around them",
+    },
+    { label: "Experience", value: "5+ years shipping production software" },
+    { label: "Location", value: "Lima, Peru (EST-aligned)" },
+    {
+      label: "Availability",
+      value:
+        "Open to AI Engineer, Applied AI / LLM Applications Engineer and Senior Full-Stack (AI) roles, remote with US companies or in Lima",
+    },
+    {
+      label: "Languages",
+      value: "Spanish (native), English (C1), Portuguese (professional)",
+    },
+    { label: "Contact", value: "richard@rodasridar.dev" },
+  ],
+  appliedAi: [
+    {
+      title: "AI agents on WhatsApp",
+      description:
+        "I run AI agents in production on WhatsApp for real businesses. They book appointments and handle payment follow-ups end to end, using tool/function calling, Google Calendar integrations and human handoff.",
+      stack: [
+        "Node.js",
+        "Webhooks",
+        "Redis",
+        "PostgreSQL",
+        "Tool calling",
+        "Google Calendar",
+      ],
+    },
+    {
+      title: "RAG over PostgreSQL",
+      description:
+        "Retrieval over PostgreSQL, with multiple LLM providers routed through OpenRouter.",
+      stack: ["RAG", "PostgreSQL", "OpenRouter"],
+    },
+    {
+      title: "Custom MCP servers",
+      description:
+        "I build MCP servers that connect LLMs to internal tools and data.",
+      stack: ["MCP", "Tool calling"],
+    },
+    {
+      title: "Eval-driven iteration",
+      description:
+        "I use evaluation sets to refine agents on quality, accuracy and safety.",
+      stack: ["Evals", "Prompt engineering"],
     },
   ],
   experience: [
     {
-      period: "2026",
+      period: "Mar 2026 – Aug 2026",
       role: "Senior Full Stack Developer",
       company: "ManpowerGroup",
+      workMode: "Remote, US company (Wisconsin)",
       context:
         "Global AI-powered talent acquisition suite used by 100K+ recruiters",
       achievements: [
@@ -115,6 +223,7 @@ const en: Content = {
         "Developed an organization-wide blog and content platform (100K+ users): 20+ UIs across 4 modules, from design to production.",
         "Integrated REST microservices (Nest.js) into the Nx monorepo, connecting Angular modules to backend services.",
         "Automated repetitive content workflows with reusable AI skills, saving ~4 hours per week and standardizing production across teams.",
+        "Worked in a distributed team of 10 across the US, India, Mexico, and Peru, with daily collaboration and standups in English.",
       ],
       tech: [
         "Angular 21",
@@ -130,7 +239,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2025-2026",
+      period: "Apr 2025 – Mar 2026",
       role: "Senior Full Stack Developer",
       company: "Globant",
       context:
@@ -154,7 +263,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2024-2025",
+      period: "May 2024 – Apr 2025",
       role: "Full Stack Developer",
       company: "Globant",
       context:
@@ -179,7 +288,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2023-2024",
+      period: "Nov 2023 – May 2024",
       role: "Semi-Senior Full Stack Developer",
       company: "Social Capital Group",
       context:
@@ -203,7 +312,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2023",
+      period: "Jul 2023 – Sep 2023",
       role: "Semi-Senior Full Stack Developer",
       company: "T-ID Solutions",
       context: "Vehicle-identification solutions for the German TÖNNJES group",
@@ -225,7 +334,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2022-2023",
+      period: "Aug 2022 – Jul 2023",
       role: "Semi-Senior Full Stack Developer",
       company: "ADEX",
       context:
@@ -249,7 +358,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2021-2022",
+      period: "Jul 2021 – Jun 2022",
       role: "Junior Full Stack Developer",
       company: "Vida Software",
       context:
@@ -272,14 +381,29 @@ const en: Content = {
   ],
   skillGroups: [
     {
+      title: "AI & LLM",
+      items: [
+        "Tool/function calling",
+        "RAG",
+        "MCP",
+        "Prompt engineering",
+        "Evals",
+        "OpenAI API",
+        "Anthropic API",
+        "OpenRouter",
+        "whisper.cpp",
+        "TimesFM",
+      ],
+    },
+    {
       title: "Frontend",
       items: [
-        "Angular",
         "TypeScript",
-        "RxJS",
-        "NgRx",
         "React",
         "Next.js",
+        "Angular",
+        "RxJS",
+        "NgRx",
         "Micro-frontends",
         "Tailwind CSS",
         "PrimeNG",
@@ -291,43 +415,87 @@ const en: Content = {
         "Node.js",
         "Nest.js",
         "Express",
-        "REST APIs",
-        "Microservices",
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Prisma",
         "PostgreSQL",
+        "Redis",
         "MySQL",
-        "MongoDB",
       ],
     },
     {
-      title: "Cloud & DevOps",
+      title: "Cloud, DevOps & Testing",
       items: [
         "AWS",
-        "CloudWatch",
         "Azure DevOps",
         "Docker",
         "CI/CD",
         "Nx",
         "Git",
-      ],
-    },
-    {
-      title: "Testing & Practices",
-      items: [
         "Jest",
-        "Jasmine",
         "Cypress",
-        "Karma",
-        "Agile / Scrum",
-        "XSRF protection",
+        "Axiom",
       ],
     },
   ],
   projects: [
     {
+      name: "4Castly",
+      role: "Founder",
+      description:
+        "A multi-tenant forecasting SaaS. React and FastAPI/Pydantic on PostgreSQL, TimesFM for the forecasts, an LLM that normalizes uploaded sales data, and a chat interface over the results.",
+      tech: ["React", "FastAPI", "Pydantic", "PostgreSQL", "TimesFM", "LLMs"],
+    },
+    {
+      name: "Hermes",
+      description:
+        "A voice-driven dev pipeline with a FIFO queue and a two-layer safety system.",
+      steps: [
+        "Telegram voice note",
+        "Local whisper.cpp transcription",
+        "Headless Claude Code run",
+        "Voice summary back",
+      ],
+      tech: ["Telegram", "whisper.cpp", "Claude Code"],
+    },
+    {
       name: "Magrolabs",
       description:
-        "Solo-built and operated the full production stack for a D2C supplement brand: a Node.js/Express/Prisma API, a Next.js storefront, PostgreSQL, payment webhooks, and LLM-powered features with full observability.",
-      tech: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL", "LLMs"],
+        "I built the full production stack solo: a Node/Express/Prisma API, a Next.js storefront, payment webhooks and Axiom observability. An AI-assisted security review with Claude Code found and fixed 9 vulnerabilities across 4 root causes.",
+      tech: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL", "Axiom"],
+    },
+  ],
+  faq: [
+    {
+      question: "What kind of AI work do you do?",
+      answer:
+        "I build LLM-powered products end to end. That includes AI agents in production on WhatsApp with tool calling and human handoff, RAG over PostgreSQL, custom MCP servers, and evaluation sets to refine agents on quality, accuracy and safety.",
+    },
+    {
+      question: "Do you work remotely with US teams, and in which time zone?",
+      answer:
+        "Yes. I am based in Lima, Peru, EST-aligned. At ManpowerGroup I worked remotely for a US company (Wisconsin) in a distributed team of 10 across the US, India, Mexico, and Peru, with daily collaboration and standups in English.",
+    },
+    {
+      question: "How good is your English?",
+      answer:
+        "English (C1). I work daily in English with US-based teams. Spanish is my native language and my Portuguese is professional.",
+    },
+    {
+      question: "What is your main stack?",
+      answer:
+        "TypeScript and Node.js (Nest.js, Express), Python with FastAPI and Pydantic, React and Next.js, PostgreSQL and Redis. On the AI side: tool/function calling, RAG, MCP, the OpenAI and Anthropic APIs, and OpenRouter.",
+    },
+    {
+      question: "What roles are you open to?",
+      answer:
+        "AI Engineer, Applied AI / LLM Applications Engineer and Senior Full-Stack (AI) roles, remote with US companies or in Lima.",
+    },
+    {
+      question: "How can I contact you?",
+      answer:
+        "Email richard@rodasridar.dev or message me on LinkedIn at linkedin.com/in/rodasridar.",
     },
   ],
   languages: "Spanish (native) · English (C1) · Portuguese (professional)",
@@ -337,30 +505,45 @@ const en: Content = {
     "Python Data Analytics by Meta · Agile Software Development · Artificial Intelligence Fundamentals",
   ui: {
     nav: {
+      appliedAi: "Applied AI",
       experience: "Experience",
       skills: "Skills",
       projects: "Projects",
+      faq: "FAQ",
       contact: "Contact",
       downloadCv: "Download CV",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      languageSwitch: "Language",
+      mainNav: "Main",
     },
     hero: {
-      headline: "Fullstack engineering for banking and enterprise.",
+      headline:
+        "I build LLM products end to end: agents, RAG and the production stack around them.",
       getInTouch: "Get in touch",
+      introLabel: "Introduction",
     },
     sections: {
+      glance: "At a glance",
+      appliedAi: "Applied AI",
       experience: "Experience",
       skills: "Skills",
-      projects: "Side Projects",
+      projects: "Things I've built",
+      faq: "Questions recruiters ask",
       contact: "Contact",
     },
     footer: {
       heading:
-        "Open to fullstack and frontend roles, remote across US and Canada.",
+        "Open to AI Engineer, Applied AI and Senior Full-Stack (AI) roles, remote with US companies.",
       subhead:
-        "If you are building for banking, enterprise, or AI-powered products, let’s talk.",
+        "If you are building with LLMs or agents and need someone who ships the whole stack, write to me.",
       languagesLabel: "Languages",
       educationLabel: "Education",
       certificationsLabel: "Certifications",
+    },
+    common: {
+      stackLabel: "Stack",
+      pipelineLabel: "Pipeline",
     },
   },
 };
@@ -368,37 +551,102 @@ const en: Content = {
 const es: Content = {
   profile: {
     name: "Richard Rodas",
-    role: "Ingeniero Fullstack",
-    location: "Lima, Perú · Remoto",
+    role: "Ingeniero Full-Stack Senior · Aplicaciones de IA/LLM",
+    location: "Lima, Perú · Remoto para equipos de EE. UU. (zona horaria EST)",
     email: "richard@rodasridar.dev",
     linkedin: "https://linkedin.com/in/rodasridar",
     github: "https://github.com/rodasridar",
-    cvPath: "/Richard_Rodas_CV_FullStack_Developer.pdf",
+    x: "https://x.com/rodasridar",
+    cvPath: "/Richard-Rodas-CV-ES.pdf",
     summary:
-      "Ingeniero Fullstack con más de 5 años desarrollando aplicaciones web en producción de punta a punta, desde micro-frontends en Angular, React y Next.js hasta microservicios en Node.js y Nest.js, para bancos de primer nivel, clientes enterprise en Latinoamérica y US.",
+      "Ingeniero Full-Stack Senior que construye productos con LLM de punta a punta: agentes con tool calling, recuperación (RAG), integraciones MCP y el backend, el frontend y la observabilidad de producción que los rodean. Más de 5 años entregando software para bancos de primer nivel en Perú y México y para la plataforma global de talento con IA de ManpowerGroup (más de 100K usuarios).",
+    availability:
+      "Disponible para roles de AI Engineer, Applied AI / LLM Applications Engineer y Senior Full-Stack (AI), remoto con empresas de EE. UU. o en Lima. Vivo en Lima, Perú (zona horaria EST).",
+    description:
+      "Ingeniero Full-Stack Senior en Lima, Perú, que construye aplicaciones con LLM: agentes con tool calling, RAG y servidores MCP, más el stack de producción en TypeScript y Python. Remoto para equipos de EE. UU.",
   },
   metrics: [
     {
       value: "~90%",
       label: "menos filtrado manual",
-      context: "Matching de candidatos con IA · ManpowerGroup",
+      context: "Matching de candidatos con IA, ManpowerGroup",
     },
     {
       value: "~60%",
       label: "procesamiento de transacciones más rápido",
-      context: "Firma digital biométrica · Globant",
+      context: "Firma digital biométrica, Globant",
     },
     {
       value: "~60%",
       label: "menos vulnerabilidades de seguridad",
-      context: "SSO corporativo · ADEX",
+      context: "SSO corporativo, ADEX",
+    },
+  ],
+  glance: [
+    {
+      label: "Rol",
+      value: "Ingeniero Full-Stack Senior, aplicaciones de IA/LLM",
+    },
+    {
+      label: "Enfoque",
+      value:
+        "Agentes con LLM y tool calling, RAG, servidores MCP, evals y el stack de producción que los rodea",
+    },
+    {
+      label: "Experiencia",
+      value: "Más de 5 años entregando software en producción",
+    },
+    { label: "Ubicación", value: "Lima, Perú (zona horaria EST)" },
+    {
+      label: "Disponibilidad",
+      value:
+        "Disponible para roles de AI Engineer, Applied AI / LLM Applications Engineer y Senior Full-Stack (AI), remoto con empresas de EE. UU. o en Lima",
+    },
+    {
+      label: "Idiomas",
+      value: "Español (nativo), inglés (C1), portugués (profesional)",
+    },
+    { label: "Contacto", value: "richard@rodasridar.dev" },
+  ],
+  appliedAi: [
+    {
+      title: "Agentes de IA en WhatsApp",
+      description:
+        "Opero agentes de IA en producción en WhatsApp para negocios reales. Agendan citas y gestionan los seguimientos de pago de punta a punta, con tool/function calling, integraciones con Google Calendar y traspaso a una persona.",
+      stack: [
+        "Node.js",
+        "Webhooks",
+        "Redis",
+        "PostgreSQL",
+        "Tool calling",
+        "Google Calendar",
+      ],
+    },
+    {
+      title: "RAG sobre PostgreSQL",
+      description:
+        "Recuperación de información sobre PostgreSQL, con varios proveedores de LLM enrutados a través de OpenRouter.",
+      stack: ["RAG", "PostgreSQL", "OpenRouter"],
+    },
+    {
+      title: "Servidores MCP a medida",
+      description:
+        "Construyo servidores MCP que conectan los LLM con herramientas y datos internos.",
+      stack: ["MCP", "Tool calling"],
+    },
+    {
+      title: "Iteración guiada por evals",
+      description:
+        "Uso conjuntos de evaluación para refinar los agentes en calidad, precisión y seguridad.",
+      stack: ["Evals", "Prompt engineering"],
     },
   ],
   experience: [
     {
-      period: "2026",
+      period: "mar 2026 – ago 2026",
       role: "Desarrollador Full Stack Senior",
       company: "ManpowerGroup",
+      workMode: "Remoto, empresa de EE. UU. (Wisconsin)",
       context:
         "Suite global de adquisición de talento con IA usada por más de 100K reclutadores",
       achievements: [
@@ -406,6 +654,7 @@ const es: Content = {
         "Desarrollé una plataforma de blog y contenido para toda la organización (100K+ usuarios): más de 20 interfaces en 4 módulos, del diseño a producción.",
         "Integré microservicios REST (Nest.js) en el monorepo Nx, conectando los módulos de Angular con los servicios de backend.",
         "Automaticé flujos repetitivos de creación de contenido con skills de IA reutilizables, ahorrando ~4 horas por semana y estandarizando la producción entre equipos.",
+        "Trabajé en un equipo distribuido de 10 personas entre EE. UU., India, México y Perú, con colaboración diaria y standups en inglés.",
       ],
       tech: [
         "Angular 21",
@@ -421,7 +670,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2025-2026",
+      period: "abr 2025 – mar 2026",
       role: "Desarrollador Full Stack Senior",
       company: "Globant",
       context:
@@ -445,7 +694,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2024-2025",
+      period: "may 2024 – abr 2025",
       role: "Desarrollador Full Stack",
       company: "Globant",
       context:
@@ -470,7 +719,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2023-2024",
+      period: "nov 2023 – may 2024",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "Social Capital Group",
       context:
@@ -494,7 +743,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2023",
+      period: "jul 2023 – sep 2023",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "T-ID Solutions",
       context:
@@ -517,7 +766,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2022-2023",
+      period: "ago 2022 – jul 2023",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "ADEX",
       context:
@@ -541,7 +790,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2021-2022",
+      period: "jul 2021 – jun 2022",
       role: "Desarrollador Full Stack Junior",
       company: "Vida Software",
       context:
@@ -564,14 +813,29 @@ const es: Content = {
   ],
   skillGroups: [
     {
+      title: "IA y LLM",
+      items: [
+        "Tool/function calling",
+        "RAG",
+        "MCP",
+        "Prompt engineering",
+        "Evals",
+        "OpenAI API",
+        "Anthropic API",
+        "OpenRouter",
+        "whisper.cpp",
+        "TimesFM",
+      ],
+    },
+    {
       title: "Frontend",
       items: [
-        "Angular",
         "TypeScript",
-        "RxJS",
-        "NgRx",
         "React",
         "Next.js",
+        "Angular",
+        "RxJS",
+        "NgRx",
         "Micro-frontends",
         "Tailwind CSS",
         "PrimeNG",
@@ -583,43 +847,88 @@ const es: Content = {
         "Node.js",
         "Nest.js",
         "Express",
-        "REST APIs",
-        "Microservicios",
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Prisma",
         "PostgreSQL",
+        "Redis",
         "MySQL",
-        "MongoDB",
       ],
     },
     {
-      title: "Cloud y DevOps",
+      title: "Cloud, DevOps y Testing",
       items: [
         "AWS",
-        "CloudWatch",
         "Azure DevOps",
         "Docker",
         "CI/CD",
         "Nx",
         "Git",
-      ],
-    },
-    {
-      title: "Testing y Prácticas",
-      items: [
         "Jest",
-        "Jasmine",
         "Cypress",
-        "Karma",
-        "Agile / Scrum",
-        "Protección XSRF",
+        "Axiom",
       ],
     },
   ],
   projects: [
     {
+      name: "4Castly",
+      role: "Fundador",
+      description:
+        "Un SaaS multi-tenant de forecasting. React y FastAPI/Pydantic sobre PostgreSQL, TimesFM para los pronósticos, un LLM que normaliza los datos de ventas cargados y una interfaz de chat sobre los resultados.",
+      tech: ["React", "FastAPI", "Pydantic", "PostgreSQL", "TimesFM", "LLMs"],
+    },
+    {
+      name: "Hermes",
+      description:
+        "Un pipeline de desarrollo controlado por voz, con una cola FIFO y un sistema de seguridad de dos capas.",
+      steps: [
+        "Nota de voz en Telegram",
+        "Transcripción local con whisper.cpp",
+        "Ejecución de Claude Code sin interfaz",
+        "Resumen de vuelta en voz",
+      ],
+      tech: ["Telegram", "whisper.cpp", "Claude Code"],
+    },
+    {
       name: "Magrolabs",
       description:
-        "Construí y opero en solitario todo el stack de producción de una marca D2C de suplementos: una API en Node.js/Express/Prisma, un storefront en Next.js, PostgreSQL, webhooks de pago y funcionalidades con IA (LLMs) con observabilidad completa.",
-      tech: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL", "LLMs"],
+        "Construí solo todo el stack de producción: una API en Node/Express/Prisma, un storefront en Next.js, webhooks de pago y observabilidad con Axiom. Una revisión de seguridad asistida por IA con Claude Code encontró y corrigió 9 vulnerabilidades con 4 causas raíz.",
+      tech: ["Next.js", "Node.js", "Express", "Prisma", "PostgreSQL", "Axiom"],
+    },
+  ],
+  faq: [
+    {
+      question: "¿Qué tipo de trabajo con IA haces?",
+      answer:
+        "Construyo productos con LLM de punta a punta. Eso incluye agentes de IA en producción en WhatsApp con tool calling y traspaso a una persona, RAG sobre PostgreSQL, servidores MCP a medida y conjuntos de evaluación para refinar los agentes en calidad, precisión y seguridad.",
+    },
+    {
+      question:
+        "¿Trabajas en remoto con equipos de EE. UU. y en qué zona horaria?",
+      answer:
+        "Sí. Vivo en Lima, Perú, en zona horaria EST. En ManpowerGroup trabajé en remoto para una empresa de EE. UU. (Wisconsin), en un equipo distribuido de 10 personas entre EE. UU., India, México y Perú, con colaboración diaria y standups en inglés.",
+    },
+    {
+      question: "¿Qué tan bueno es tu inglés?",
+      answer:
+        "Inglés C1. Trabajo a diario en inglés con equipos de EE. UU. El español es mi lengua nativa y mi portugués es profesional.",
+    },
+    {
+      question: "¿Cuál es tu stack principal?",
+      answer:
+        "TypeScript y Node.js (Nest.js, Express), Python con FastAPI y Pydantic, React y Next.js, PostgreSQL y Redis. En IA: tool/function calling, RAG, MCP, las APIs de OpenAI y Anthropic, y OpenRouter.",
+    },
+    {
+      question: "¿Para qué roles estás disponible?",
+      answer:
+        "AI Engineer, Applied AI / LLM Applications Engineer y Senior Full-Stack (AI), remoto con empresas de EE. UU. o en Lima.",
+    },
+    {
+      question: "¿Cómo puedo contactarte?",
+      answer:
+        "Escríbeme a richard@rodasridar.dev o por LinkedIn en linkedin.com/in/rodasridar.",
     },
   ],
   languages: "Español (nativo) · Inglés (C1) · Portugués (profesional)",
@@ -629,30 +938,45 @@ const es: Content = {
     "Python Data Analytics por Meta · Desarrollo de Software Ágil · Fundamentos de Inteligencia Artificial",
   ui: {
     nav: {
+      appliedAi: "IA aplicada",
       experience: "Experiencia",
       skills: "Skills",
       projects: "Proyectos",
+      faq: "Preguntas",
       contact: "Contacto",
       downloadCv: "Descargar CV",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
+      languageSwitch: "Idioma",
+      mainNav: "Principal",
     },
     hero: {
-      headline: "Ingeniería fullstack para banca y empresas.",
+      headline:
+        "Construyo productos con LLM de punta a punta: agentes, RAG y el stack de producción que los rodea.",
       getInTouch: "Conversemos",
+      introLabel: "Introducción",
     },
     sections: {
+      glance: "De un vistazo",
+      appliedAi: "IA aplicada",
       experience: "Experiencia",
       skills: "Skills",
-      projects: "Proyectos",
+      projects: "Lo que he construido",
+      faq: "Preguntas frecuentes de reclutadores",
       contact: "Contacto",
     },
     footer: {
       heading:
-        "Disponible para roles fullstack y frontend, remoto en EE. UU. y Canadá.",
+        "Disponible para roles de AI Engineer, Applied AI y Senior Full-Stack (AI), remoto con empresas de EE. UU.",
       subhead:
-        "Si estás construyendo para banca, empresa o productos con IA, conversemos.",
+        "Si estás construyendo con LLM o agentes y necesitas a alguien que entregue todo el stack, escríbeme.",
       languagesLabel: "Idiomas",
       educationLabel: "Educación",
       certificationsLabel: "Certificaciones",
+    },
+    common: {
+      stackLabel: "Stack",
+      pipelineLabel: "Pipeline",
     },
   },
 };
@@ -660,8 +984,10 @@ const es: Content = {
 export const content: Record<Locale, Content> = { en, es };
 
 export const navHrefs = {
+  appliedAi: "#applied-ai",
   experience: "#experience",
   skills: "#skills",
   projects: "#projects",
+  faq: "#faq",
   contact: "#contact",
 } as const;
