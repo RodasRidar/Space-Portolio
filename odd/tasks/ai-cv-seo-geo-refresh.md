@@ -89,7 +89,7 @@ S12. Off-site (user actions, listed in the final report, not code): verify the d
 
 | ID | Specs | Route | Status | Commit |
 |----|-------|-------|--------|--------|
-| T1 | S1, S4, S5, S6 | delegated (Sonnet, user request) | pending | |
+| T1 | S1, S4, S5, S6 | delegated (Sonnet, user request) | done | 8258b65 |
 | T2 | S2, S3, S6, S8 (visible blocks), S9 (mobile nav, hero LCP) | delegated (Sonnet) | pending | |
 | T3 | S9 (server components), S10 | delegated (Sonnet) | pending | |
 | T4 | S7, S8 (JSON-LD, robots) | delegated (Sonnet) | pending | |
@@ -114,3 +114,5 @@ L1 (2026-12-02, user, verbatim): "Basándote en este nuevo CV orientado a un nue
 L2 (2026-12-02, Opus): audit done, plan written. Waiting for user approval before implementation. Open inputs: final resume PDF (S11), public links for 4Castly/Hermes/Magrolabs (S3), canonical host www vs apex (S7), US work authorization wording if any (S8).
 
 L3 (2026-12-02, user, verbatim): "si implemente al final movemos el pdf del CV en espanol e ingles". Plan approved. S11 rewritten for EN + ES resume files added at the end. Engram mirror pending (session cwd is the RodasRidar repo).
+
+L4 (Sonnet): T1 done in 8258b65. Observed: pnpm lint and pnpm build pass. CV month-level dates are not in this document, so periods keep year precision (open item).

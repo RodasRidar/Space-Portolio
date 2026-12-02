@@ -10,7 +10,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="scroll-mt-20 pb-28">
-      <SectionHeading index="01" title={t.ui.sections.experience} />
+      <SectionHeading index="02" title={t.ui.sections.experience} />
       <ol className="mt-14">
         {experience.map((job) => (
           <li

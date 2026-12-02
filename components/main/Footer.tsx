@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-5xl px-6 pb-12 pt-20 sm:pt-28">
         <Reveal>
           <p className="font-mono text-sm uppercase tracking-[0.02em] text-coral">
-            04 · {ui.sections.contact}
+            06 · {ui.sections.contact}
           </p>
           <h2 className="mt-6 max-w-3xl font-display text-4xl font-normal leading-[1.1] tracking-[-0.01em] text-on-dark sm:text-5xl">
             {ui.footer.heading}
