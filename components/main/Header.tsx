@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { navHrefs, type Locale, type UIStrings } from "@/constants";
+import Logo from "@/components/brand/Logo";
 import { localePaths } from "@/lib/locales";
 
 const options: Locale[] = ["en", "es"];
@@ -33,9 +34,11 @@ export default function Header({
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-3">
         <a
           href="#top"
-          className="font-display text-lg tracking-[-0.01em] text-ink"
+          aria-label={`${name}, ${locale === "es" ? "inicio" : "home"}`}
+          className="flex items-center gap-3 font-display text-lg tracking-[-0.01em] text-ink"
         >
-          {name}
+          <Logo className="h-6 w-auto shrink-0" />
+          <span className="hidden sm:inline">{name}</span>
         </a>
         <nav
           aria-label={nav.mainNav}

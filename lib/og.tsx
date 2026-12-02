@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/server";
+import { RR_MARK_WHITE_DATA_URI } from "@/lib/brand-mark";
 import type { Locale } from "@/constants";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -31,8 +32,23 @@ export function renderOgImage(locale: Locale) {
           padding: "72px 80px",
         }}
       >
-        <div style={{ fontSize: 28, color: "#ff7759", letterSpacing: 1 }}>
-          rodasridar.dev
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ fontSize: 28, color: "#ff7759", letterSpacing: 1 }}>
+            rodasridar.dev
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={RR_MARK_WHITE_DATA_URI}
+            width={112}
+            height={83}
+            alt=""
+          />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 112, lineHeight: 1.05, letterSpacing: -3 }}>

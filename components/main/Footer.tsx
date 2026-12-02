@@ -1,3 +1,4 @@
+import Logo from "@/components/brand/Logo";
 import Reveal from "@/components/sub/Reveal";
 import type { Content } from "@/constants";
 
@@ -44,7 +45,10 @@ export default function Footer({ t }: { t: Content }) {
               {ui.footer.certificationsLabel} · {certifications}
             </p>
           </div>
-          <p className="mt-10 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
+          <div className="mt-10 flex items-center gap-3 text-xs text-muted">
+            <Logo className="h-5 w-auto text-on-dark" />
+            <p>© {new Date().getFullYear()} {profile.name}</p>
+          </div>
         </Reveal>
       </div>
     </footer>
