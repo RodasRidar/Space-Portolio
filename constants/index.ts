@@ -132,7 +132,7 @@ const en: Content = {
     linkedin: "https://linkedin.com/in/rodasridar",
     github: "https://github.com/rodasridar",
     x: "https://x.com/rodasridar",
-    cvPath: "/Richard_Rodas_CV_FullStack_Developer.pdf",
+    cvPath: "/Richard-Rodas-Resume.pdf",
     summary:
       "Senior Full-Stack Engineer who builds LLM-powered products end to end: agents with tool calling, retrieval (RAG), MCP integrations and the production backend, frontend and observability around them. 5+ years shipping software for top-tier banks in Peru and Mexico and for ManpowerGroup's global AI talent platform (100K+ users).",
     availability:
@@ -557,7 +557,7 @@ const es: Content = {
     linkedin: "https://linkedin.com/in/rodasridar",
     github: "https://github.com/rodasridar",
     x: "https://x.com/rodasridar",
-    cvPath: "/Richard_Rodas_CV_FullStack_Developer.pdf",
+    cvPath: "/Richard-Rodas-CV-ES.pdf",
     summary:
       "Ingeniero Full-Stack Senior que construye productos con LLM de punta a punta: agentes con tool calling, recuperación (RAG), integraciones MCP y el backend, el frontend y la observabilidad de producción que los rodean. Más de 5 años entregando software para bancos de primer nivel en Perú y México y para la plataforma global de talento con IA de ManpowerGroup (más de 100K usuarios).",
     availability:
