@@ -26,8 +26,10 @@ export default function Experience() {
                   {job.role}
                 </h3>
                 <p className="mt-1 text-base text-body-muted">
-                  {job.company} · {job.context}
+                  {job.company}
+                  {job.workMode ? `, ${job.workMode}` : ""}
                 </p>
+                <p className="mt-1 text-base text-body-muted">{job.context}</p>
                 <ul className="mt-5 max-w-[65ch] space-y-2.5">
                   {job.achievements.map((achievement) => (
                     <li
