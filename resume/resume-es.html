@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Richard Rodas - Ingeniero Full-Stack Senior, aplicaciones de IA/LLM - CV</title>
+<meta name="author" content="Richard Rodas">
+<meta name="description" content="CV de Richard Rodas, Senior Full-Stack Engineer para aplicaciones de IA/LLM: agentes de IA, tool calling, RAG, MCP, TypeScript, Node.js, Python, React. Lima, Perú, remoto para equipos de EE. UU.">
+<meta name="keywords" content="AI Engineer, Ingeniero de IA, Applied AI Engineer, LLM Applications Engineer, Senior Full-Stack Engineer, Desarrollador Full Stack Senior, LLM, agentes de IA, AI agents, tool calling, function calling, RAG, Model Context Protocol, MCP, prompt engineering, evals, OpenAI API, Anthropic API, OpenRouter, TypeScript, Node.js, NestJS, Python, FastAPI, React, Next.js, Angular, PostgreSQL, Redis, AWS, remoto">
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+<header>
+  <h1>Richard Rodas</h1>
+  <p class="headline">Ingeniero Full-Stack Senior, aplicaciones de IA/LLM</p>
+  <p class="contact">Lima, Perú (remoto, horario de EE. UU.) | <a href="mailto:richard@rodasridar.dev">richard@rodasridar.dev</a> | <a href="https://www.linkedin.com/in/rodasridar">linkedin.com/in/rodasridar</a> | <a href="https://github.com/rodasridar">github.com/rodasridar</a> | <a href="https://rodasridar.dev/es">rodasridar.dev</a></p>
+</header>
+
+<section>
+  <h2>Resumen</h2>
+  <p>Ingeniero Full-Stack Senior que construye productos con LLM de punta a punta: agentes de IA con tool calling, recuperación (RAG), integraciones con Model Context Protocol (MCP) y el backend, el frontend y la observabilidad de producción que los rodean. Más de 5 años entregando software en TypeScript para bancos líderes de Perú y México y para la plataforma global de talento con IA de ManpowerGroup (100K+ usuarios), la más reciente en remoto para una empresa de EE. UU. con un equipo distribuido que trabaja en inglés. Disponible para roles de AI Engineer, Applied AI / LLM Applications Engineer y Senior Full-Stack (AI).</p>
+</section>
+
+<section class="skills">
+  <h2>Habilidades</h2>
+  <p><strong>IA y LLM:</strong> aplicaciones con LLM, agentes de IA (AI agents), tool calling / function calling, RAG, Model Context Protocol (MCP), prompt engineering, evals, OpenAI API, Anthropic API, OpenRouter, Claude Code, whisper.cpp, TimesFM</p>
+  <p><strong>Lenguajes y frameworks:</strong> TypeScript, JavaScript, Python, Node.js, NestJS, Express, FastAPI, Pydantic, React, Next.js, Angular, NgRx, RxJS, Tailwind CSS</p>
+  <p><strong>Datos e infraestructura:</strong> PostgreSQL, Redis, Prisma, MySQL, MongoDB, REST APIs, webhooks, microservicios, micro-frontends, monorepo Nx</p>
+  <p><strong>Cloud y DevOps:</strong> AWS (Lambda, S3, CloudWatch, RDS), Azure DevOps, Docker, CI/CD, Git, Axiom</p>
+  <p><strong>Testing:</strong> Jest, Jasmine, Cypress, pruebas unitarias, pruebas de integración</p>
+</section>
+
+<section>
+  <h2>Proyectos propios</h2>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Agentes de IA para WhatsApp</strong>, Freelance</h3><span class="date">2026</span></div>
+    <ul>
+      <li>Construyo y opero agentes de IA en producción en WhatsApp para negocios reales, con webhooks en Node.js, Redis, PostgreSQL, tool/function calling, integraciones con Google Calendar y traspaso a una persona. Los agentes agendan citas y gestionan los seguimientos de pago de punta a punta.</li>
+      <li>Implementé RAG sobre PostgreSQL con varios proveedores de LLM enrutados a través de OpenRouter, y desarrollé servidores MCP propios que conectan los modelos con herramientas y datos internos.</li>
+      <li>Creé conjuntos de evaluación (evals) para refinar los agentes en calidad, precisión y seguridad.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>4Castly</strong>, Fundador</h3><span class="date">2026</span></div>
+    <ul>
+      <li>Construí un SaaS multi-tenant de forecasting con React, FastAPI/Pydantic y PostgreSQL, con TimesFM para generar los pronósticos.</li>
+      <li>Agregué un LLM que normaliza los datos de ventas que suben los usuarios y una interfaz de chat sobre los resultados.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Magrolabs</strong>, Fundador (marca D2C)</h3><span class="date">may 2025 – jul 2026</span></div>
+    <ul>
+      <li>Construí solo todo el stack de producción: API en Node.js/Express/Prisma, tienda en Next.js, webhooks de pago y observabilidad con Axiom.</li>
+      <li>Hice una revisión de seguridad asistida por IA con Claude Code que encontró y corrigió 9 vulnerabilidades con 4 causas raíz.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Hermes</strong>, pipeline de desarrollo por voz</h3></div>
+    <ul>
+      <li>Construí un pipeline que recibe una nota de voz de Telegram, la transcribe en local con whisper.cpp, pasa el pedido a Claude Code en modo headless y responde con un resumen en audio. Usa una cola FIFO y un sistema de seguridad de dos capas.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Experiencia</h2>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Senior Full Stack Developer</strong>, ManpowerGroup, Wisconsin, Estados Unidos (remoto)</h3><span class="date">mar 2026 – ago 2026</span></div>
+    <ul>
+      <li>Construí el módulo Candidate Match (Angular 21, TypeScript), la función central de matching con IA de una suite de adquisición de talento con más de 100K usuarios. Procesa lotes de hasta 1,000 candidatos por corrida y redujo el filtrado manual en ~90%.</li>
+      <li>Integré servicios de terceros (Vyndly) y microservicios REST en Nest.js en el monorepo Nx, conectando los módulos de Angular con los servicios de backend.</li>
+      <li>Automaticé flujos repetitivos de creación de contenido con skills de IA reutilizables, ahorrando ~4 horas de trabajo manual por semana y estandarizando la producción del blog entre equipos.</li>
+      <li>Entregué más de 20 interfaces en 4 módulos para una plataforma de blog y contenido de toda la organización (100K+ usuarios), del diseño a producción, con pruebas unitarias en Jest.</li>
+      <li>Trabajé en un equipo distribuido de 10 personas entre EE. UU., India, México y Perú, con colaboración diaria y standups en inglés.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Senior Full Stack Developer</strong>, Globant, San Isidro, Perú</h3><span class="date">abr 2025 – mar 2026</span></div>
+    <ul>
+      <li>Construí el frontend de un flujo de firma digital biométrica con el que los clientes firman contratos bancarios con su tarjeta y biometría, reemplazando un proceso en papel y reduciendo en ~60% el tiempo de procesamiento de los agentes en agencia.</li>
+      <li>Ejecuté la migración de Angular 14 a 16 manteniendo la plataforma de agentes en producción.</li>
+      <li>Desarrollé interfaces seguras para estados de cuenta, transacciones y apertura de cuentas de uno de los bancos líderes de la región, bajo estrictos requisitos de seguridad y cumplimiento.</li>
+      <li>Aporté APIs REST en Nest.js dentro de una arquitectura de microservicios y micro-frontends en AWS (Lambda, S3, CloudWatch), en un equipo distribuido de 12 personas entre México, Colombia y Argentina.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Full Stack Developer</strong>, Globant, San Isidro, Perú</h3><span class="date">may 2024 – abr 2025</span></div>
+    <ul>
+      <li>Construí interfaces para un producto digital de cambio de divisas (FX) en uno de los bancos más grandes de la región, dentro de una arquitectura de micro-frontends con Angular y React, NgRx/Redux y RxJS.</li>
+      <li>Migré la aplicación de Angular 13 a 16 e implementé protección con token XSRF contra ataques CSRF.</li>
+      <li>Instrumenté los flujos clave con GA4 y Adobe Analytics para el seguimiento de producto y conversión.</li>
+      <li>Aporté APIs REST en Nest.js dentro de una arquitectura de microservicios, en un equipo ágil de 8 personas.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Semi-Senior Full Stack Developer</strong>, Social Capital Group, Miraflores, Lima, Perú</h3><span class="date">nov 2023 – may 2024</span></div>
+    <ul>
+      <li>Desarrollé y optimicé microservicios en Nest.js y el frontend en Angular de plataformas internas de negocio, con responsabilidad de la UI a la base de datos.</li>
+      <li>Diseñé y optimicé bases de datos MySQL y capas de acceso a datos.</li>
+      <li>Implementé pipelines de CI/CD y apoyé los despliegues en AWS (S3, Lambda, RDS).</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Semi-Senior Full Stack Developer</strong>, T-ID Solutions, Lima, Perú</h3><span class="date">jul 2023 – sep 2023</span></div>
+    <ul>
+      <li>Migré un monolito legado de ASP.NET y Angular a microservicios (backend en Nest.js, micro-frontends en Angular y React), mejorando el rendimiento en ~50%, en sistemas de identificación vehicular del grupo alemán TÖNNJES.</li>
+      <li>Hice pruebas de integración, di soporte a incidentes escalados y capacité a usuarios finales.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Semi-Senior Full Stack Developer</strong>, Asociación de Exportadores ADEX, Lima, Perú</h3><span class="date">ago 2022 – jul 2023</span></div>
+    <ul>
+      <li>Diseñé y construí un sistema de Single Sign-On (SSO) con Angular y Nest.js que centralizó el acceso de los empleados a las aplicaciones web de la empresa y redujo las vulnerabilidades en ~60% al eliminar el manejo disperso de credenciales.</li>
+      <li>Entregué dashboards, filtros avanzados y mejoras de búsqueda en los módulos de gestión, y construí componentes y pruebas en React para un sistema interno de OKR.</li>
+      <li>Participé en la gestión de integración continua en AWS para automatizar builds y despliegues.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><h3><strong>Junior Full Stack Developer</strong>, Vida Software SAC, Santiago de Surco, Perú</h3><span class="date">jul 2021 – jun 2022</span></div>
+    <ul>
+      <li>Construí funcionalidades de frontend en Angular y servicios en Node.js/Express para una plataforma SaaS multi-tenant de analítica de datos.</li>
+      <li>Diseñé la capa de PostgreSQL con los modelos de datos y reportes de cada cliente, e integré dashboards de Power BI.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Educación</h2>
+  <div class="entry">
+    <div class="row"><h3><strong>Ingeniería de Sistemas (en curso)</strong>, Universidad Peruana de Ciencias Aplicadas (UPC)</h3></div>
+  </div>
+  <div class="entry">
+    <div class="row"><h3><strong>Carrera técnica en Informática</strong>, CIBERTEC</h3><span class="date">2019 – 2022</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Certificaciones</h2>
+  <p>Python Data Analytics (Meta), Desarrollo de software Agile, Artificial Intelligence Fundamentals</p>
+</section>
+
+<section>
+  <h2>Idiomas</h2>
+  <p>Inglés (C1, profesional completo), español (nativo), portugués (profesional completo)</p>
+</section>
+</body>
+</html>
