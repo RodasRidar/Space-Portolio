@@ -212,7 +212,7 @@ const en: Content = {
   ],
   experience: [
     {
-      period: "2026",
+      period: "Mar 2026 – Aug 2026",
       role: "Senior Full Stack Developer",
       company: "ManpowerGroup",
       workMode: "Remote, US company (Wisconsin)",
@@ -239,7 +239,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2025-2026",
+      period: "Apr 2025 – Mar 2026",
       role: "Senior Full Stack Developer",
       company: "Globant",
       context:
@@ -263,7 +263,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2024-2025",
+      period: "May 2024 – Apr 2025",
       role: "Full Stack Developer",
       company: "Globant",
       context:
@@ -288,7 +288,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2023-2024",
+      period: "Nov 2023 – May 2024",
       role: "Semi-Senior Full Stack Developer",
       company: "Social Capital Group",
       context:
@@ -312,7 +312,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2023",
+      period: "Jul 2023 – Sep 2023",
       role: "Semi-Senior Full Stack Developer",
       company: "T-ID Solutions",
       context: "Vehicle-identification solutions for the German TÖNNJES group",
@@ -334,7 +334,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2022-2023",
+      period: "Aug 2022 – Jul 2023",
       role: "Semi-Senior Full Stack Developer",
       company: "ADEX",
       context:
@@ -358,7 +358,7 @@ const en: Content = {
       ],
     },
     {
-      period: "2021-2022",
+      period: "Jul 2021 – Jun 2022",
       role: "Junior Full Stack Developer",
       company: "Vida Software",
       context:
@@ -643,7 +643,7 @@ const es: Content = {
   ],
   experience: [
     {
-      period: "2026",
+      period: "mar 2026 – ago 2026",
       role: "Desarrollador Full Stack Senior",
       company: "ManpowerGroup",
       workMode: "Remoto, empresa de EE. UU. (Wisconsin)",
@@ -670,7 +670,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2025-2026",
+      period: "abr 2025 – mar 2026",
       role: "Desarrollador Full Stack Senior",
       company: "Globant",
       context:
@@ -694,7 +694,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2024-2025",
+      period: "may 2024 – abr 2025",
       role: "Desarrollador Full Stack",
       company: "Globant",
       context:
@@ -719,7 +719,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2023-2024",
+      period: "nov 2023 – may 2024",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "Social Capital Group",
       context:
@@ -743,7 +743,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2023",
+      period: "jul 2023 – sep 2023",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "T-ID Solutions",
       context:
@@ -766,7 +766,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2022-2023",
+      period: "ago 2022 – jul 2023",
       role: "Desarrollador Full Stack Semi-Senior",
       company: "ADEX",
       context:
@@ -790,7 +790,7 @@ const es: Content = {
       ],
     },
     {
-      period: "2021-2022",
+      period: "jul 2021 – jun 2022",
       role: "Desarrollador Full Stack Junior",
       company: "Vida Software",
       context:
