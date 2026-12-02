@@ -94,8 +94,8 @@ S12. Off-site (user actions, listed in the final report, not code): verify the d
 | T3 | S9 (server components), S10 | delegated (Sonnet) | done | 3bd2612 |
 | T4 | S7, S8 (JSON-LD, robots) | delegated (Sonnet) | done | 763c818 |
 | T5 | S8 (llms.txt) | delegated (Sonnet) | done | f2b3e2e |
-| T6 | S9 (assets cleanup), S11 | delegated (Sonnet), S11 blocked on resume PDF | pending | |
-| T7 | S12 (GitHub profile README in RodasRidar repo) | delegated (Sonnet) | pending | |
+| T6 | S9 (assets cleanup), S11 | delegated (Sonnet), S11 blocked on resume PDF | done | 19d4af7 |
+| T7 | S12 (GitHub profile README in RodasRidar repo) | delegated (Sonnet) | done | uncommitted, RodasRidar repo |
 | T8 | all | parent (Opus) verification | pending | |
 
 Task notes:
@@ -124,3 +124,9 @@ L6 (Sonnet): T3 done in 3bd2612. Route groups (en) and (es)/es with separate roo
 L7 (Sonnet): T4 done in 763c818. Next 13.5 has no next/og, so ImageResponse comes from next/server. Observed: lint and build pass; en social card lives at app root so /opengraph-image returns 200 (es card is /es/opengraph-image-1nkm95, route-group routes get a hash suffix); /robots.txt, /sitemap.xml, /icon return 200. Person image omitted (no portrait asset); worksFor omitted (employment end date unknown). Build prints a metadataBase warning for the root-level images; the served pages are unaffected.
 
 L8 (Sonnet): T5 done in f2b3e2e. Observed: lint and build pass. llms.txt links the final resume paths (/Richard-Rodas-Resume.pdf, /Richard-Rodas-CV-ES.pdf), which exist only after the user adds the PDFs.
+
+L9 (Sonnet): T6 done in 19d4af7. Deleted 75 unreferenced files from public/ (each checked with grep; kept the old PDF and llms.txt). cvPath is per locale; next.config.js redirects the old PDF path to /Richard-Rodas-Resume.pdf. Observed: lint and build pass. Until the user adds the two new PDFs, the resume links and the redirect target return 404.
+
+L10 (Sonnet): T7 done as an uncommitted change in /Users/rodasridar/Documents/GitHub/RodasRidar/README.md (headline, location line, About me, emoji removed from prose). The portfolio badge still links www.rodasridar.dev, which 308-redirects to the apex.
+
+L11 (Sonnet): verification run on the production build (pnpm start). / has lang=en, /es lang=es; one h1 each; hero summary, #applied-ai, #faq, header/nav/main/footer, canonical and hreflang (en, es, x-default) and one JSON-LD graph (WebSite, ProfilePage/Person, FAQPage) are in the raw HTML. /robots.txt, /sitemap.xml, /llms.txt, /opengraph-image return 200; old PDF path returns 308 to /Richard-Rodas-Resume.pdf (404 until the PDFs are added). Copy grep: em dash 0, arrow 0, emoji 0, banned words 0. Lighthouse not run.
